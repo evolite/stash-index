@@ -2,10 +2,10 @@
   name: StashGifs
   metadata:
     description: Social Media style browsing experience
-  version: 7.38.0
-  date: "2026-12-11 11:58:04"
-  path: https://github.com/evolite/stashgifs/releases/download/v7.38.0/stashgifs.zip
-  sha256: 8579883f81d6d572e8dea34e31c0a60cda8755c1b6ca306daa05abaa7e188efc
+  version: 8.1.0
+  date: "2026-12-12 07:57:44"
+  path: https://github.com/evolite/stashgifs/releases/download/v8.1.0/stashgifs.zip
+  sha256: a9957d82f657f763f3c4d5a42f2be3bf0b9f1a43844ce37b794208750f80d228
 - id: stashAutoRater
   name: Stash Auto Rater
   metadata:
