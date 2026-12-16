@@ -2,10 +2,10 @@
   name: StashGifs
   metadata:
     description: Social Media style browsing experience
-  version: 11.0.0
-  date: "2026-12-15 16:05:22"
-  path: https://github.com/evolite/stashgifs/releases/download/v11.0.0/stashgifs.zip
-  sha256: a1d730464edcc48ed1c49be10552cd76b1509eeb92fa4a03c0407e5be30edad4
+  version: 11.5.1
+  date: "2026-12-16 13:53:46"
+  path: https://github.com/evolite/stashgifs/releases/download/v11.5.1/stashgifs.zip
+  sha256: f1e172cfcae1da61954f63997a629e2f35085eeeb732c69740f1a4cacac2a6fc
 - id: stashAutoRater
   name: Stash Auto Rater
   metadata:
@@ -18,10 +18,10 @@
   name: Stash Star Rater
   metadata:
     description: For those who want to rate scenes 1-10 stars without fussing with decimal numbers
-  version: 0.1.13
-  date: "2026-10-10 07:24:27"
-  path: https://github.com/evolite/stashStarRater/releases/download/v0.1.13/stashStarRater.zip
-  sha256: a25fed7b6401aafdc7d1143155235b2fd0952baabd7f405951275a6268b41b85
+  version: 0.1.14
+  date: "2026-12-16 07:40:59"
+  path: https://github.com/evolite/stashStarRater/releases/download/v0.1.14/stashStarRater.zip
+  sha256: d52eea3671e0b18918df7ead6ad86afc46cdbe2a018f2f034e982419d891f741
 - id: stashDBSync
   name: StashDB Sync
   metadata:
