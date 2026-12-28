@@ -26,10 +26,10 @@
   name: StashDB Sync
   metadata:
     description: Syncs performer and studio favorites between Stash and StashDB
-  version: 0.1.6
-  date: "2026-10-09 21:03:15"
-  path: https://codeberg.org/surging9143/StashDBSync/releases/download/v0.1.6/stashDBSync.zip
-  sha256: d664adecb02490fd82f1f9f8c127fe453b4ed90a5e9e40a94a27344e6e5208ce
+  version: 0.1.7
+  date: "2026-12-28 06:57:59"
+  path: https://github.com/evolite/StashDBSync/releases/download/v0.1.7/stashDBSync.zip
+  sha256: 3090227e006c8ce6dcd6e9fd437fbc257c2e1187e38816e0fbd491944cd273ca
 - id: sceneTagCleaner
   name: Scene Tag Cleaner
   metadata:
@@ -42,26 +42,26 @@
   name: Performer Attribute Tagger
   metadata:
     description: Adds existing tags to performers based on ethnicity, eye color, and height. Never creates tags.
-  version: 0.2.3
-  date: "2026-10-09 21:03:32"
-  path: https://codeberg.org/surging9143/StashAttributeTagger/releases/download/v0.2.3/performerAttributeTagger.zip
-  sha256: 8634ed433504da2286390436deb53cdf319efcfa027a8623367e4af3a12e5e6d
+  version: 0.2.4
+  date: "2026-12-28 06:58:02"
+  path: https://github.com/evolite/StashAttributeTagger/releases/download/v0.2.4/performerAttributeTagger.zip
+  sha256: 6cd011f0d7fec318863b13fe8d3c092df0a6d2e169a4e43ef55f7aee4ff6345b
 - id: StashTagCleaner
   name: Stash Tag Cleaner
   metadata:
     description: Removes unwanted tags (and their descendants) from all scenes and images.
-  version: 0.3.1
-  date: "2026-10-09 21:04:36"
-  path: https://codeberg.org/surging9143/StashTagCleaner/releases/download/v0.3.1/StashTagCleaner.zip
-  sha256: 57053e869d81abc5a069346989fa7a8b62fb462c728154738574149b15cf497c
+  version: 0.3.2
+  date: "2026-12-28 06:58:00"
+  path: https://github.com/evolite/StashTagCleaner/releases/download/v0.3.2/StashTagCleaner.zip
+  sha256: 46caf563169a0dd25e1d8485e1a85fbe43c195c5277f308f95c00842dcadd91b
 - id: scout-plugin
   name: Scout-Plugin
   metadata:
     description: Links from Stash performers and studios to Stash Scout
-  version: 0.1.0
-  date: "2026-10-07 19:50:28"
-  path: https://codeberg.org/surging9143/scout-plugin/releases/download/v0.1.0/scout-plugin.zip
-  sha256: 1fb29233590a9c3dd35b62512a9a62192196161de305c4501c3d6978a64da930
+  version: 0.1.2
+  date: "2026-12-28 06:59:32"
+  path: https://github.com/evolite/scout-plugin/releases/download/v0.1.2/scout-plugin.zip
+  sha256: 182ba3d1e73e067ed69dd79f186140bcecce3cb6add8e868cbb42afcc29d0e01
 - id: stashnet
   name: StashNet
   metadata:
