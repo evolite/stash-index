@@ -1,0 +1,33 @@
+name: Publish to the plugin index
+description: Rebuild index.yml from the latest releases and push it, as the last step of a plugin release.
+inputs:
+  key:
+    description: Private deploy key with write access to evolite/stash-index.
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        repository: evolite/stash-index
+        ref: main
+        path: .stash-index
+        ssh-key: ${{ inputs.key }}
+    - shell: bash
+      working-directory: .stash-index
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+      run: |
+        pip install --quiet --require-hashes -r .github/requirements-build.txt
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        # Another release or the scheduled build may push first: start again from its index
+        for try in 1 2 3 4 5; do
+          git fetch -q origin main && git reset -q --hard origin/main
+          python3 build_index.py
+          git diff --quiet -- index.yml && { echo "index unchanged"; exit 0; }
+          git commit -qm "Update index" index.yml
+          git push -q origin HEAD:main && exit 0
+          sleep 10
+        done
+        exit 1

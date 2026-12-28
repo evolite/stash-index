@@ -6,7 +6,7 @@ The plugin index for my Stash plugins. In Stash, add this under **Settings → P
 
 https://evolite.github.io/stash-index/index.yml
 
-It is rebuilt from each plugin's latest **GitHub release**, on a 15-minute schedule (GitHub often runs it later) and on pushes to `plugins.yml`/`build_index.py`. See `build_index.py`.
+It is rebuilt from each plugin's latest **GitHub release**: as the last step of every release (the `publish` action, with the repo's `STASH_INDEX_KEY` secret), on pushes to `plugins.yml`/`build_index.py`, and on a schedule as a fallback. See `build_index.py`.
 
 The plugins' release workflows also still update the older Codeberg index, for people who added it earlier.
 
