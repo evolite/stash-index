@@ -28,11 +28,67 @@ on:
         description: Put StashNet's kit in .stashnet for the check
         type: boolean
         default: false
+      python:
+        description: Python version to set up; empty keeps the runner's
+        type: string
+        default: ""
+      node:
+        description: Node version to set up; empty keeps the runner's
+        type: string
+        default: ""
+      pnpm:
+        type: boolean
+        default: false
+      tests_repo:
+        description: Private repo with the tests; its tests_dir folder becomes tests/ (needs tests_key)
+        type: string
+        default: ""
+      tests_dir:
+        type: string
+        default: ""
+      studios:
+        description: StashNet only, refresh its studio list with the private crawler
+        type: boolean
+        default: false
+      version_files:
+        description: Files that hold the version (yml, manifest, package.json or .py); default <id>/<id>.yml
+        type: string
+        default: ""
+      build:
+        description: Shell commands that build what goes in the zip, after the version bump
+        type: string
+        default: ""
+      commit_files:
+        description: Other files to commit with the version bump
+        type: string
+        default: ""
+      changelog:
+        description: Write CHANGELOG.md with git-cliff
+        type: boolean
+        default: false
+      zip_folder:
+        description: Folder to zip; default <id>
+        type: string
+        default: ""
+      zip_strip:
+        description: Zip the folder's contents, without the folder name, the manifest and tests
+        type: boolean
+        default: false
+      zip_files:
+        description: Zip just these files instead of a folder
+        type: string
+        default: ""
     secrets:
       codeberg_token:
         required: true
       index_key:
         required: true
+      tests_key:
+        required: false
+      crawler_key:
+        required: false
+      studio_sources:
+        required: false
 
 permissions:
   contents: read
@@ -84,6 +140,35 @@ jobs:
           path: .stashnet
           sparse-checkout: kit
 
+      - if: ${{ inputs.python != '' }}
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ inputs.python }}
+
+      - if: ${{ inputs.node != '' }}
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ inputs.node }}
+
+      - if: ${{ inputs.pnpm }}
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: latest
+
+      - if: ${{ inputs.tests_repo != '' }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ inputs.tests_repo }}
+          ssh-key: ${{ secrets.tests_key }}
+          path: .private-tests
+          persist-credentials: false
+
+      - name: Put the private tests in place
+        if: ${{ inputs.tests_repo != '' }}
+        env:
+          TESTS_DIR: ${{ inputs.tests_dir }}
+        run: mv ".private-tests/$TESTS_DIR" tests && rm -rf .private-tests
+
       - name: Check
         if: ${{ inputs.check != '' }}
         env:
@@ -92,29 +177,103 @@ jobs:
           bash -euo pipefail -c "$CHECK"
           rm -rf .stashnet
 
-      - name: Bump version and tag
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: ${{ inputs.studios }}
+        id: crawler
+        continue-on-error: true
+        with:
+          repository: evolite/stashnet-crawler
+          ssh-key: ${{ secrets.crawler_key }}
+          path: .crawler
+          persist-credentials: false
+
+      - name: Update the studio list
+        if: ${{ inputs.studios && steps.crawler.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          STUDIO_SOURCES: ${{ secrets.studio_sources }}
+          RPS: "1"
         run: |
-          sed -i "s/^version: .*/version: $VERSION/" "$ID/$ID.yml"
+          pip install --quiet ./.crawler
+          printf '%s\n' "$STUDIO_SOURCES" > "$RUNNER_TEMP/sources.yml"
+          STASH_CONFIG="$RUNNER_TEMP/sources.yml" stashnet-crawler studios --out stashnet/studios.json.gz
+
+      - name: Remove the crawler
+        if: ${{ always() && inputs.studios }}
+        run: rm -rf .crawler "$RUNNER_TEMP/sources.yml"
+
+      - name: Bump version
+        env:
+          FILES: ${{ inputs.version_files }}
+        run: |
+          [ -n "$FILES" ] || FILES="$ID/$ID.yml"
+          for f in $FILES; do
+            case "$f" in
+              *.json) node -e 'const fs=require("fs"),[f,v]=process.argv.slice(1),p=JSON.parse(fs.readFileSync(f,"utf8"));p.version=v;fs.writeFileSync(f,JSON.stringify(p,null,2)+"\n")' "$f" "$VERSION" ;;
+              *.py) sed -i "s/^VERSION = .*/VERSION = \"$VERSION\"/" "$f" ;;
+              *manifest)
+                sed -i "s/^version: .*/version: $VERSION/" "$f"
+                sed -i "s/^date: .*/date: \"$(date +'%Y-%m-%d %H:%M:%S')\"/" "$f" ;;
+              *) sed -i "s/^version: .*/version: $VERSION/" "$f" ;;
+            esac
+          done
+          echo "BUMPED=$(echo $FILES)" >> "$GITHUB_ENV"
+
+      - name: Build
+        if: ${{ inputs.build != '' }}
+        env:
+          BUILD: ${{ inputs.build }}
+        run: bash -euo pipefail -c "$BUILD"
+
+      - name: Update the changelog
+        if: ${{ inputs.changelog }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ver=$(gh api repos/orhun/git-cliff/releases/latest --jq '.tag_name[1:]')
+          dir=$(mktemp -d)
+          curl -sSfL "https://github.com/orhun/git-cliff/releases/download/v$ver/git-cliff-$ver-x86_64-unknown-linux-musl.tar.gz" | tar -xz -C "$dir"
+          "$(find "$dir" -type f -name git-cliff | head -1)" --tag "$TAG" -o CHANGELOG.md
+          echo "BUMPED=$BUMPED CHANGELOG.md" >> "$GITHUB_ENV"
+
+      - name: Commit and tag
+        env:
+          EXTRA: ${{ inputs.commit_files }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config user.name "github-actions[bot]"
-          git add "$ID/$ID.yml"
+          git add -f $BUMPED $EXTRA
           git diff --staged --quiet || git commit -m "chore(release): bump version to $VERSION"
-          git push origin "HEAD:${{ github.event.repository.default_branch }}"
+          git push origin "HEAD:$BRANCH"
           if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
             git tag "$TAG" && git push origin "$TAG"
           fi
 
       - name: Create zip
+        env:
+          ZIP_FOLDER: ${{ inputs.zip_folder }}
+          ZIP_STRIP: ${{ inputs.zip_strip }}
+          ZIP_FILES: ${{ inputs.zip_files }}
         run: |
           python3 - <<'EOF'
           import os, zipfile
           plugin = os.environ["ID"]
+          folder = os.environ.get("ZIP_FOLDER") or plugin
+          strip = os.environ.get("ZIP_STRIP") == "true"
+          files_only = os.environ.get("ZIP_FILES", "").split()
           with zipfile.ZipFile(f"{plugin}.zip", "w", zipfile.ZIP_DEFLATED) as zf:
-              for root, dirs, files in os.walk(plugin):
-                  # page/ holds the parts the page script is built from; Stash loads only the built file
+              for name in files_only:
+                  zf.write(name)
+              for root, dirs, files in os.walk(folder) if not files_only else []:
+                  # page/ holds the parts a page script is built from; Stash loads only the built file
                   dirs[:] = sorted(d for d in dirs if d not in ("__pycache__", "page"))
                   for f in sorted(files):
-                      zf.write(os.path.join(root, f))
+                      if f.endswith(".pyc") or (strip and (f == "manifest" or f.startswith("test_"))):
+                          continue
+                      path = os.path.join(root, f)
+                      zf.write(path, os.path.relpath(path, folder) if strip else path)
           EOF
           echo "HASH=$(sha256sum "$ID.zip" | cut -d' ' -f1)" >> "$GITHUB_ENV"
 
