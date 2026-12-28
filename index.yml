@@ -10,10 +10,10 @@
   name: Stash Auto Rater
   metadata:
     description: Sets performer, studio, group, and gallery ratings to the Bayesian average of their rated scenes and images
-  version: 1.1.1
-  date: "2026-12-27 22:29:48"
-  path: https://github.com/evolite/stashAutoRater/releases/download/v1.1.1/stashAutoRater.zip
-  sha256: 880f6a3e8e5c8a8da039141ed807a106e732d10f4d96e4a460d78af06efd1e13
+  version: 1.1.2
+  date: "2026-12-28 08:55:13"
+  path: https://github.com/evolite/stashAutoRater/releases/download/v1.1.2/stashAutoRater.zip
+  sha256: 056f2b208d46200018041c463ae14f816f226344377606129e58396e6f7702f4
 - id: stashStarRater
   name: Stash Star Rater
   metadata:
@@ -34,10 +34,10 @@
   name: Performer Attribute Tagger
   metadata:
     description: Adds existing tags to performers based on ethnicity, eye color, and height. Never creates tags.
-  version: 0.2.4
-  date: "2026-12-28 06:58:02"
-  path: https://github.com/evolite/StashAttributeTagger/releases/download/v0.2.4/performerAttributeTagger.zip
-  sha256: 6cd011f0d7fec318863b13fe8d3c092df0a6d2e169a4e43ef55f7aee4ff6345b
+  version: 0.2.5
+  date: "2026-12-28 08:55:06"
+  path: https://github.com/evolite/StashAttributeTagger/releases/download/v0.2.5/performerAttributeTagger.zip
+  sha256: 948ccc7242f8a335468d8277280f590067a7f00ce4ddd37268d6f0b63ca66548
 - id: StashTagCleaner
   name: Stash Tag Cleaner
   metadata:
