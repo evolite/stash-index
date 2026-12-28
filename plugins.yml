@@ -11,3 +11,4 @@
 - {id: stashnet, repo: stashnet, asset: stashnet.zip}
 - {id: deduplicatorrr, repo: deduplicatorrr, asset: deduplicatorrr.zip}
 - {id: tagreviewer, repo: tagreviewer, asset: tagreviewer.zip}
+- {id: stashnet-tabs, repo: stashnet-tabs, asset: stashnet-tabs.zip}

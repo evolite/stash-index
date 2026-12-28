@@ -78,3 +78,11 @@
   date: "2026-12-28 08:50:21"
   path: https://github.com/evolite/tagreviewer/releases/download/v0.2.1/tagreviewer.zip
   sha256: 902692d2967fbe12e78ab6a04231b0262a4f2ba1d0aecf7ce56e609e91fdba36
+- id: stashnet-tabs
+  name: StashNet Tabs
+  metadata:
+    description: StashNet on Stash's own pages, as tabs (needs StashNet)
+  version: 0.1.0
+  date: "2026-12-28 09:00:00"
+  path: https://github.com/evolite/stashnet-tabs/releases/download/v0.1.0/stashnet-tabs.zip
+  sha256: 6f3d85dadfc2c222661cf46985527155975f27d7af7b131e556bbdda285599e1
