@@ -1,0 +1,184 @@
+# The release shared by my Stash plugins. A plugin calls it from its own release.yml.
+# Order: release notes and checks first (nothing is tagged if they fail), then tag, GitHub release,
+# GitHub index, and last the Codeberg index, which may fail without failing the release.
+name: Plugin release
+
+on:
+  workflow_call:
+    inputs:
+      id:
+        description: Plugin id, also its folder, yml and zip name
+        required: true
+        type: string
+      name:
+        required: true
+        type: string
+      description:
+        required: true
+        type: string
+      bump:
+        description: patch, minor or major; empty when a tag was pushed
+        type: string
+        default: ""
+      check:
+        description: Shell commands that must pass before anything is tagged
+        type: string
+        default: ""
+      stashnet_kit:
+        description: Put StashNet's kit in .stashnet for the check
+        type: boolean
+        default: false
+    secrets:
+      codeberg_token:
+        required: true
+      index_key:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    permissions:
+      contents: write # push the version bump, tag and create the release
+      id-token: write # sign the build provenance
+      attestations: write # store it
+    runs-on: ubuntu-latest
+    env:
+      ID: ${{ inputs.id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Version and release notes
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          if [ -n "$BUMP" ]; then
+            last=$(git tag --list 'v*.*.*' --sort=-v:refname | head -1)
+            IFS=. read -r major minor patch <<< "${last:-v0.0.0}"
+            major=${major#v}
+            case "$BUMP" in
+              major) major=$((major + 1)); minor=0; patch=0 ;;
+              minor) minor=$((minor + 1)); patch=0 ;;
+              *) patch=$((patch + 1)) ;;
+            esac
+            version="$major.$minor.$patch"
+          else
+            version="${GITHUB_REF_NAME#v}"
+          fi
+          awk -v head="## [$version]" 'index($0, head) == 1 { found = 1; next } found && /^## / { exit } found' RELEASE_NOTES.md > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '^### Highlights' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::RELEASE_NOTES.md needs a '## [$version]' section with '### Highlights'"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "TAG=v$version" >> "$GITHUB_ENV"
+
+      - if: ${{ inputs.stashnet_kit }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: evolite/stashnet
+          path: .stashnet
+          sparse-checkout: kit
+
+      - name: Check
+        if: ${{ inputs.check != '' }}
+        env:
+          CHECK: ${{ inputs.check }}
+        run: |
+          bash -euo pipefail -c "$CHECK"
+          rm -rf .stashnet
+
+      - name: Bump version and tag
+        run: |
+          sed -i "s/^version: .*/version: $VERSION/" "$ID/$ID.yml"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git add "$ID/$ID.yml"
+          git diff --staged --quiet || git commit -m "chore(release): bump version to $VERSION"
+          git push origin "HEAD:${{ github.event.repository.default_branch }}"
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            git tag "$TAG" && git push origin "$TAG"
+          fi
+
+      - name: Create zip
+        run: |
+          python3 - <<'EOF'
+          import os, zipfile
+          plugin = os.environ["ID"]
+          with zipfile.ZipFile(f"{plugin}.zip", "w", zipfile.ZIP_DEFLATED) as zf:
+              for root, dirs, files in os.walk(plugin):
+                  # page/ holds the parts the page script is built from; Stash loads only the built file
+                  dirs[:] = sorted(d for d in dirs if d not in ("__pycache__", "page"))
+                  for f in sorted(files):
+                      zf.write(os.path.join(root, f))
+          EOF
+          echo "HASH=$(sha256sum "$ID.zip" | cut -d' ' -f1)" >> "$GITHUB_ENV"
+
+      # Check a download with: gh attestation verify <id>.zip -R <plugin repo> --signer-repo evolite/stash-index
+      - name: Attest build provenance
+        id: attest
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: ${{ inputs.id }}.zip
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: |
+          cp "$BUNDLE" "$ID.zip.intoto.jsonl"
+          gh release delete "$TAG" --yes 2>/dev/null || true
+          gh release create "$TAG" "$ID.zip" "$ID.zip.intoto.jsonl" --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md" --generate-notes
+
+      - name: Update GitHub plugin index
+        uses: evolite/stash-index/publish@1b1e6f26ccc80d3fb6f97dd8de5362395df5a00a
+        with:
+          key: ${{ secrets.index_key }}
+
+      - name: Update Codeberg plugin index
+        id: codeberg
+        continue-on-error: true
+        env:
+          CODEBERG_TOKEN: ${{ secrets.codeberg_token }}
+          PLUGIN_NAME: ${{ inputs.name }}
+          PLUGIN_DESCRIPTION: ${{ inputs.description }}
+        run: |
+          pages="$RUNNER_TEMP/pages"
+          for try in 1 2 3; do
+            git clone -q "https://surging9143:${CODEBERG_TOKEN}@codeberg.org/surging9143/pages.git" "$pages" && break
+            rm -rf "$pages"
+            [ "$try" = 3 ] && exit 1
+            sleep 30
+          done
+          export DATE=$(date +"%Y-%m-%d %H:%M:%S")
+          export URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${ID}.zip"
+          cd "$pages"
+          python3 - <<'EOF'
+          import os, re
+          env = os.environ
+          entry = (f"- id: {env['ID']}\n  name: {env['PLUGIN_NAME']}\n  metadata:\n"
+                   f"    description: {env['PLUGIN_DESCRIPTION']}\n  version: {env['VERSION']}\n"
+                   f"  date: \"{env['DATE']}\"\n  path: {env['URL']}\n  sha256: {env['HASH']}")
+          with open("index.yml") as f:
+              content = f.read()
+          pattern = rf"- id: {re.escape(env['ID'])}\b.*?(?=\n- |\Z)"
+          if re.search(pattern, content, flags=re.DOTALL):
+              content = re.sub(pattern, lambda _: entry, content, flags=re.DOTALL)
+          else:
+              content = content.rstrip("\n") + "\n" + entry + "\n"
+          with open("index.yml", "w") as f:
+              f.write(content)
+          EOF
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git add index.yml
+          git diff --staged --quiet || git commit -qm "Update $ID to v${VERSION}"
+          git push -q
+
+      - name: Note a skipped Codeberg update
+        if: ${{ steps.codeberg.outcome == 'failure' }}
+        run: echo "::warning::The release is out and in the GitHub index, but the Codeberg index was not updated."
