@@ -74,7 +74,7 @@
   name: TagReviewer
   metadata:
     description: Keep or take off the tags that look wrong, one at a time (needs StashNet)
-  version: 0.2.0
-  date: "2026-12-22 21:53:45"
-  path: https://github.com/evolite/tagreviewer/releases/download/v0.2.0/tagreviewer.zip
-  sha256: 161b374f0e538f51864f48bb1bc0b43933b2cf470ae9f92e68755ec8aae59ac7
+  version: 0.2.1
+  date: "2026-12-28 08:50:21"
+  path: https://github.com/evolite/tagreviewer/releases/download/v0.2.1/tagreviewer.zip
+  sha256: 902692d2967fbe12e78ab6a04231b0262a4f2ba1d0aecf7ce56e609e91fdba36
