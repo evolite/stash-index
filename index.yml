@@ -66,10 +66,10 @@
   name: DeDuplicatorrr
   metadata:
     description: Finds the best copies of your content, using machine learning (needs StashNet)
-  version: 0.5.5
-  date: "2026-12-20 08:20:17"
-  path: https://github.com/evolite/deduplicatorrr/releases/download/v0.5.5/deduplicatorrr.zip
-  sha256: dc9992fc5fe432f109ecf2c2c4d82bee0739a97f5b2e5d27e7f008ce8b675682
+  version: 0.5.6
+  date: "2026-12-28 08:35:19"
+  path: https://github.com/evolite/deduplicatorrr/releases/download/v0.5.6/deduplicatorrr.zip
+  sha256: 1e67b193d6ad56b89d6290cee0ca1b2b6ea9b96bace39be00469d52af7a53de4
 - id: tagreviewer
   name: TagReviewer
   metadata:
