@@ -30,14 +30,6 @@
   date: "2026-12-28 06:57:59"
   path: https://github.com/evolite/StashDBSync/releases/download/v0.1.7/stashDBSync.zip
   sha256: 3090227e006c8ce6dcd6e9fd437fbc257c2e1187e38816e0fbd491944cd273ca
-- id: sceneTagCleaner
-  name: Scene Tag Cleaner
-  metadata:
-    description: Removes unwanted tags (and their descendants) from all scenes.
-  version: 0.2.1
-  date: "2026-07-01 10:43:08"
-  path: https://codeberg.org/surging9143/StashSceneTagCleaner/releases/download/v0.2.1/sceneTagCleaner.zip
-  sha256: d77c76b058471e7759659748469bc20eafc98e6f49c86ed8f84ba8c6b7f15bdb
 - id: performerAttributeTagger
   name: Performer Attribute Tagger
   metadata:
