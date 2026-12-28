@@ -2,10 +2,10 @@
   name: StashGifs
   metadata:
     description: Social Media style browsing experience
-  version: 11.25.0
-  date: "2026-12-22 08:58:31"
-  path: https://github.com/evolite/stashgifs/releases/download/v11.25.0/stashgifs.zip
-  sha256: 5efe50bd47b897731bc5bb121a4991d1a22b70cde482b86246e59c2c770cf395
+  version: 11.26.0
+  date: "2026-12-28 06:40:27"
+  path: https://github.com/evolite/stashgifs/releases/download/v11.26.0/stashgifs.zip
+  sha256: 3a7089c8b2aace4769baf03182f9fb4ae70dd00f3937f96b9e866f0bd165e190
 - id: stashAutoRater
   name: Stash Auto Rater
   metadata:
@@ -62,3 +62,27 @@
   date: "2026-10-07 19:50:28"
   path: https://codeberg.org/surging9143/scout-plugin/releases/download/v0.1.0/scout-plugin.zip
   sha256: 1fb29233590a9c3dd35b62512a9a62192196161de305c4501c3d6978a64da930
+- id: stashnet
+  name: StashNet
+  metadata:
+    description: Performer suggestions, visual search, text reading, similar items and duplicates for your Stash library (used by StashGifs)
+  version: 0.41.0
+  date: "2026-12-22 21:52:51"
+  path: https://github.com/evolite/stashnet/releases/download/v0.41.0/stashnet.zip
+  sha256: 37f38a31d42701b489f4c93636b75ceed6051f738554ba7e7eea259d27e8680a
+- id: deduplicatorrr
+  name: DeDuplicatorrr
+  metadata:
+    description: Finds the best copies of your content, using machine learning (needs StashNet)
+  version: 0.5.5
+  date: "2026-12-20 08:20:17"
+  path: https://github.com/evolite/deduplicatorrr/releases/download/v0.5.5/deduplicatorrr.zip
+  sha256: dc9992fc5fe432f109ecf2c2c4d82bee0739a97f5b2e5d27e7f008ce8b675682
+- id: tagreviewer
+  name: TagReviewer
+  metadata:
+    description: Keep or take off the tags that look wrong, one at a time (needs StashNet)
+  version: 0.2.0
+  date: "2026-12-22 21:53:45"
+  path: https://github.com/evolite/tagreviewer/releases/download/v0.2.0/tagreviewer.zip
+  sha256: 161b374f0e538f51864f48bb1bc0b43933b2cf470ae9f92e68755ec8aae59ac7
