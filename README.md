@@ -1,6 +1,6 @@
 # stash-index
 
-[![Build index](https://github.com/evolite/stash-index/actions/workflows/build.yml/badge.svg)](https://github.com/evolite/stash-index/actions/workflows/build.yml) [![CodeQL](https://github.com/evolite/stash-index/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/evolite/stash-index/actions/workflows/github-code-scanning/codeql) [![Dependabot enabled](https://img.shields.io/badge/Dependabot-enabled-brightgreen?logo=dependabot)](https://github.com/evolite/stash-index/security)
+[![Build index](https://github.com/evolite/stash-index/actions/workflows/build.yml/badge.svg)](https://github.com/evolite/stash-index/actions/workflows/build.yml) [![CodeQL](https://github.com/evolite/stash-index/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/evolite/stash-index/actions/workflows/github-code-scanning/codeql) [![Dependabot enabled](https://img.shields.io/badge/Dependabot-enabled-brightgreen?logo=dependabot)](https://github.com/evolite/stash-index/security) [![License](https://img.shields.io/github/license/evolite/stash-index)](https://github.com/evolite/stash-index/blob/HEAD/LICENSE)
 
 Independent GitHub copy of my Stash plugin index, so the index survives even if the Codeberg one goes away.
 
