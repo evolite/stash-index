@@ -8,7 +8,7 @@ https://evolite.github.io/stash-index/index.yml
 
 It is rebuilt from each plugin's latest **GitHub release**, on a 15-minute schedule (GitHub often runs it later) and on pushes to `plugins.yml`/`build_index.py`. See `build_index.py`.
 
-The plugins' release workflows also still update the older index at https://surging9143.codeberg.page/index.yml.
+The plugins' release workflows also still update the older Codeberg index, for people who added it earlier.
 
 Names and descriptions are kept in `index.yml`; version, date, download URL and sha256 come from the release.
 Plugins that haven't been released from GitHub yet keep their existing entry. To add a plugin, add its entry to `index.yml`
