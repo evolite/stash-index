@@ -1,6 +1,6 @@
 # stash-index
 
-[![Build index](https://github.com/evolite/stash-index/actions/workflows/build.yml/badge.svg)](https://github.com/evolite/stash-index/actions/workflows/build.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/evolite/stash-index/badge)](https://scorecard.dev/viewer/?uri=github.com/evolite/stash-index)
+[![Build index](https://github.com/evolite/stash-index/actions/workflows/build.yml/badge.svg)](https://github.com/evolite/stash-index/actions/workflows/build.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/evolite/stash-index/badge)](https://scorecard.dev/viewer/?uri=github.com/evolite/stash-index) [![Quality gate](https://sonar.slashdir.net/api/project_badges/measure?project=stash-index&metric=alert_status&token=sqb_27d44c863dd68cbdef7d682980b6309c40e825bf)](https://sonar.slashdir.net/dashboard?id=stash-index) [![Security rating](https://sonar.slashdir.net/api/project_badges/measure?project=stash-index&metric=security_rating&token=sqb_27d44c863dd68cbdef7d682980b6309c40e825bf)](https://sonar.slashdir.net/dashboard?id=stash-index)
 
 The plugin index for my Stash plugins. In Stash, add this under **Settings → Plugins → Available Plugins**:
 
