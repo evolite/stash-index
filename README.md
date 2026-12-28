@@ -1,5 +1,7 @@
 # stash-index
 
+[![Build index](https://github.com/evolite/stash-index/actions/workflows/build.yml/badge.svg)](https://github.com/evolite/stash-index/actions/workflows/build.yml) [![CodeQL](https://github.com/evolite/stash-index/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/evolite/stash-index/security/code-scanning) [![Dependabot enabled](https://img.shields.io/badge/Dependabot-enabled-brightgreen?logo=dependabot)](https://github.com/evolite/stash-index/network/updates)
+
 Independent GitHub copy of my Stash plugin index, so the index survives even if the Codeberg one goes away.
 
 - **GitHub index:** https://evolite.github.io/stash-index/index.yml, rebuilt every 15 minutes (and on pushes to `plugins.yml`/`build_index.py`) from each plugin's latest **GitHub release**. See `build_index.py`.
