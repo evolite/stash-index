@@ -50,26 +50,26 @@
   name: Scout-Plugin
   metadata:
     description: Links from Stash performers and studios to Stash Scout
-  version: 0.1.2
-  date: "2026-12-28 06:59:32"
-  path: https://github.com/evolite/scout-plugin/releases/download/v0.1.2/scout-plugin.zip
-  sha256: 182ba3d1e73e067ed69dd79f186140bcecce3cb6add8e868cbb42afcc29d0e01
+  version: 0.1.3
+  date: "2026-12-28 08:54:58"
+  path: https://github.com/evolite/scout-plugin/releases/download/v0.1.3/scout-plugin.zip
+  sha256: 5b1209c4ae676ef4c568ceac7fa04a52ad3aea58024378143ae30a4af47f5327
 - id: stashnet
   name: StashNet
   metadata:
     description: Performer suggestions, visual search, text reading, similar items and duplicates for your Stash library (used by StashGifs)
-  version: 0.41.0
-  date: "2026-12-22 21:52:51"
-  path: https://github.com/evolite/stashnet/releases/download/v0.41.0/stashnet.zip
-  sha256: 37f38a31d42701b489f4c93636b75ceed6051f738554ba7e7eea259d27e8680a
+  version: 0.41.1
+  date: "2026-12-28 08:54:56"
+  path: https://github.com/evolite/stashnet/releases/download/v0.41.1/stashnet.zip
+  sha256: 4a40c797b35e1e05b52cf50f5ee56604691673996fec16753736222365916d70
 - id: deduplicatorrr
   name: DeDuplicatorrr
   metadata:
     description: Finds the best copies of your content, using machine learning (needs StashNet)
-  version: 0.5.6
-  date: "2026-12-28 08:35:19"
-  path: https://github.com/evolite/deduplicatorrr/releases/download/v0.5.6/deduplicatorrr.zip
-  sha256: 1e67b193d6ad56b89d6290cee0ca1b2b6ea9b96bace39be00469d52af7a53de4
+  version: 0.5.7
+  date: "2026-12-28 08:54:52"
+  path: https://github.com/evolite/deduplicatorrr/releases/download/v0.5.7/deduplicatorrr.zip
+  sha256: f90e18f214da2abdaf5898fd84fb7491e27f7fdc9646ed252a5d24fef292f3d1
 - id: tagreviewer
   name: TagReviewer
   metadata:
