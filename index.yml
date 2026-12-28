@@ -26,10 +26,10 @@
   name: StashDB Sync
   metadata:
     description: Syncs performer and studio favorites between Stash and StashDB
-  version: 0.1.7
-  date: "2026-12-28 06:57:59"
-  path: https://github.com/evolite/StashDBSync/releases/download/v0.1.7/stashDBSync.zip
-  sha256: 3090227e006c8ce6dcd6e9fd437fbc257c2e1187e38816e0fbd491944cd273ca
+  version: 0.1.8
+  date: "2026-12-28 08:55:20"
+  path: https://github.com/evolite/StashDBSync/releases/download/v0.1.8/stashDBSync.zip
+  sha256: 3bc7c101e25c190e7645046c984c61c9b441ef7d98b6b508180682ae896f1c5f
 - id: performerAttributeTagger
   name: Performer Attribute Tagger
   metadata:
