@@ -58,10 +58,10 @@
   name: StashNet
   metadata:
     description: Performer suggestions, visual search, text reading, similar items and duplicates for your Stash library (used by StashGifs)
-  version: 0.41.1
-  date: "2026-12-28 08:54:56"
-  path: https://github.com/evolite/stashnet/releases/download/v0.41.1/stashnet.zip
-  sha256: 4a40c797b35e1e05b52cf50f5ee56604691673996fec16753736222365916d70
+  version: 0.41.2
+  date: "2026-12-28 17:28:55"
+  path: https://github.com/evolite/stashnet/releases/download/v0.41.2/stashnet.zip
+  sha256: 23839e94f07a3d814df9a08917c64a8b62bfab503bfc64c58c2511f8eba2848d
 - id: deduplicatorrr
   name: DeDuplicatorrr
   metadata:
