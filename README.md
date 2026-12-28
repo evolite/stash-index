@@ -1,6 +1,6 @@
 # stash-index
 
-[![Build index](https://github.com/evolite/stash-index/actions/workflows/build.yml/badge.svg)](https://github.com/evolite/stash-index/actions/workflows/build.yml) [![CodeQL](https://github.com/evolite/stash-index/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/evolite/stash-index/actions/workflows/github-code-scanning/codeql) [![Dependabot enabled](https://img.shields.io/badge/Dependabot-enabled-brightgreen?logo=dependabot)](https://github.com/evolite/stash-index/security) [![License](https://img.shields.io/github/license/evolite/stash-index)](https://github.com/evolite/stash-index/blob/HEAD/LICENSE)
+[![Build index](https://github.com/evolite/stash-index/actions/workflows/build.yml/badge.svg)](https://github.com/evolite/stash-index/actions/workflows/build.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/evolite/stash-index/badge)](https://scorecard.dev/viewer/?uri=github.com/evolite/stash-index)
 
 The plugin index for my Stash plugins. In Stash, add this under **Settings → Plugins → Available Plugins**:
 
